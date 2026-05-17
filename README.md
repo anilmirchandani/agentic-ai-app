@@ -47,17 +47,13 @@ The project is intentionally simple and beginner-friendly, while still following
 
 ```text
 Frontend
-  |
-  v
+↓
 Flask Backend
-  |
-  v
+↓
 Agent System
-  |
-  v
+↓
 Ollama API
-  |
-  v
+↓
 Llama 3
 ```
 
@@ -191,15 +187,15 @@ Build a calculator app
 
 ```text
 agentic-ai-app/
-|-- server.py
-|-- llm.py
-|-- agents/
-|   |-- __init__.py
-|   `-- planner.py
-|-- templates/
-|   `-- index.html
-|-- requirements.txt
-`-- README.md
+├── server.py
+├── llm.py
+├── agents/
+│   ├── __init__.py
+│   └── planner.py
+├── templates/
+│   └── index.html
+├── requirements.txt
+└── README.md
 ```
 
 | File | Purpose |

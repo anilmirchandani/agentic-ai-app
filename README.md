@@ -1,45 +1,36 @@
 # Agentic AI Dev Team
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
-![Flask](https://img.shields.io/badge/Flask-Web%20App-black)
+![Flask](https://img.shields.io/badge/Flask-Backend-black)
 ![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-green)
 ![Llama 3](https://img.shields.io/badge/Model-Llama%203-orange)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Status](https://img.shields.io/badge/Status-Active%20Development-purple)
 
-Agentic AI Dev Team is a Flask web application that connects to a local Ollama server running Llama 3. The app uses a planner agent to turn software development tasks into clear, step-by-step implementation plans through a simple browser interface.
+Agentic AI Dev Team is a local AI coding assistant built with Flask, Ollama, and Llama 3. It provides a modern dark-mode dashboard where users can submit software tasks and receive structured implementation plans from a Planner Agent.
 
-Resume description: Built a local agentic AI coding assistant with Python, Flask, Ollama, and Llama 3 that converts software tasks into structured implementation plans.
+The project is designed as a clean foundation for a larger multi-agent development system with future agents for coding, reviewing, testing, and full project generation.
 
 ---
 
 ## Overview
 
-This project demonstrates the foundation of a multi-agent AI development assistant. The current version includes a planner agent that receives a coding task from the web interface, sends a structured prompt to Llama 3 through Ollama, and returns a planning response to the user.
+This application connects a Flask backend to a locally running Ollama instance. When a user submits a coding task through the dashboard, the backend sends the task to a Planner Agent. The Planner Agent builds a structured prompt, calls Llama 3 through Ollama, and returns a step-by-step plan to the frontend.
 
-The project is intentionally simple and beginner-friendly, while still following a clean structure that can be expanded into a larger agent system.
-
----
-
-## Features
-
-- Planner agent for breaking coding tasks into steps
-- Flask backend with a JSON API
-- Local LLM integration through Ollama
-- Llama 3 model support
-- Simple HTML, CSS, and JavaScript frontend
-- Clear project structure for future agent expansion
+The frontend is built with vanilla HTML, CSS, and JavaScript. It uses a polished AI dashboard interface with dark mode, glassmorphism panels, soft gradients, glowing accents, responsive layout, and a focused planner workflow.
 
 ---
 
-## Tech Stack
+## Key Features
 
-| Layer | Technology |
+| Feature | Description |
 | --- | --- |
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python, Flask |
-| AI Runtime | Ollama |
-| Model | Llama 3 |
-| HTTP Client | requests |
+| Planner Agent | Converts coding tasks into structured implementation plans |
+| Local LLM Runtime | Uses Ollama locally at `http://localhost:11434` |
+| Llama 3 Integration | Sends prompts to the `llama3` model |
+| Flask API | Provides a simple `POST /run` endpoint |
+| Modern Dashboard | Dark, responsive AI SaaS-style interface |
+| Vanilla Frontend | Uses plain HTML, CSS, and JavaScript with no frontend framework |
+| Expandable Structure | Organized for future coder, reviewer, and tester agents |
 
 ---
 
@@ -47,130 +38,179 @@ The project is intentionally simple and beginner-friendly, while still following
 
 ```text
 Frontend
-↓
+  |
+  v
 Flask Backend
-↓
+  |
+  v
 Agent System
-↓
+  |
+  v
 Ollama API
-↓
+  |
+  v
 Llama 3
 ```
 
 ### Request Flow
 
-1. The user enters a coding task in the web interface.
-2. The frontend sends the task to the Flask backend.
-3. Flask passes the task to the planner agent.
-4. The planner agent builds a prompt for Llama 3.
-5. The prompt is sent to the local Ollama API.
-6. Ollama returns the generated plan.
-7. The frontend displays the plan to the user.
+1. The user enters a coding task in the dashboard.
+2. `static/app.js` sends the task to `POST /run`.
+3. `server.py` validates the task.
+4. `agents/planner.py` creates the planner prompt.
+5. `llm.py` sends the prompt to Ollama.
+6. Ollama runs Llama 3 and returns a response.
+7. The generated plan is displayed in the output panel.
 
 ---
 
 ## Screenshots
 
-### Home Page
-
-Screenshot placeholder:
+Add screenshots after capturing the running app.
 
 ```md
-![Home Page](screenshots/home.png)
-```
-
-### Planner Output
-
-Screenshot placeholder:
-
-```md
+![Dashboard](screenshots/dashboard.png)
 ![Planner Output](screenshots/planner-output.png)
 ```
 
 ---
 
-## Installation
+## Technology Stack
 
-### 1. Install Ollama
+| Layer | Technology |
+| --- | --- |
+| Backend | Python, Flask |
+| Agent Logic | Python modules |
+| LLM Runtime | Ollama |
+| Model | Llama 3 |
+| Frontend | HTML, CSS, JavaScript |
+| Styling | Custom CSS, dark mode, glassmorphism |
+| HTTP Client | requests |
 
-Download and install Ollama:
+---
+
+## Project Structure
 
 ```text
-https://ollama.com
+agentic-ai-app/
+|-- server.py
+|-- llm.py
+|-- agents/
+|   |-- __init__.py
+|   `-- planner.py
+|-- templates/
+|   `-- index.html
+|-- static/
+|   |-- style.css
+|   `-- app.js
+|-- requirements.txt
+`-- README.md
 ```
 
-After installation, make sure Ollama is running locally.
+| File | Purpose |
+| --- | --- |
+| `server.py` | Defines the Flask app and `/run` API route |
+| `llm.py` | Handles requests to the local Ollama API |
+| `agents/planner.py` | Contains the Planner Agent prompt logic |
+| `templates/index.html` | Defines the dashboard HTML structure |
+| `static/style.css` | Contains the full dashboard design system |
+| `static/app.js` | Handles frontend form submission and loading state |
+| `requirements.txt` | Lists Python dependencies |
 
-### 2. Run Llama 3
+---
 
-Start Llama 3 with Ollama:
+## Installation
 
-```bash
-ollama run llama3
-```
-
-The first run may take a few minutes while the model downloads.
-
-### 3. Install Python Dependencies
-
-From the project directory, run:
+Install Python dependencies from the project folder:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-On some systems, use:
+If your system uses Python 3 commands explicitly:
 
 ```bash
 pip3 install -r requirements.txt
 ```
 
-### 4. Start the Flask Server
-
-Run:
-
-```bash
-python3 server.py
-```
-
-Open the app at:
-
-```text
-http://127.0.0.1:5000
-```
-
 ---
 
-## Usage
+## Ollama Setup
 
-1. Start Ollama:
+Install Ollama from:
+
+```text
+https://ollama.com
+```
+
+Start Llama 3:
 
 ```bash
 ollama run llama3
 ```
 
-2. Start the Flask app:
+The app expects Ollama to be available at:
+
+```text
+http://localhost:11434
+```
+
+---
+
+## Running the App
+
+Start the Flask server:
 
 ```bash
 python3 server.py
 ```
 
-3. Open the app in your browser:
+Open the app in your browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-4. Enter a coding task and select **Run**.
+Enter a coding task and select **Run Planner Agent**. The generated plan will appear in the Planner Output panel.
 
-5. Review the generated implementation plan.
+---
+
+## API Reference
+
+### `POST /run`
+
+Accepts a coding task and returns a generated planner response.
+
+Request:
+
+```json
+{
+  "task": "Build a Flask todo API"
+}
+```
+
+Success response:
+
+```json
+{
+  "plan": "1. Define the API routes..."
+}
+```
+
+Validation response:
+
+```json
+{
+  "error": "Please enter a task."
+}
+```
 
 ---
 
 ## Example Prompts
 
 ```text
-Build a todo API using Flask
+Build a Flask todo API
 ```
 
 ```text
@@ -183,81 +223,46 @@ Build a calculator app
 
 ---
 
-## Project Structure
-
-```text
-agentic-ai-app/
-├── server.py
-├── llm.py
-├── agents/
-│   ├── __init__.py
-│   └── planner.py
-├── templates/
-│   └── index.html
-├── requirements.txt
-└── README.md
-```
-
-| File | Purpose |
-| --- | --- |
-| `server.py` | Defines the Flask app and API routes |
-| `llm.py` | Handles requests to the local Ollama API |
-| `agents/planner.py` | Contains the planner agent logic |
-| `templates/index.html` | Provides the browser interface |
-| `requirements.txt` | Lists Python dependencies |
-
----
-
-## API
-
-### `POST /run`
-
-Accepts a task and returns a generated plan.
-
-Request:
-
-```json
-{
-  "task": "Build a todo API using Flask"
-}
-```
-
-Response:
-
-```json
-{
-  "plan": "1. Set up a Flask project..."
-}
-```
-
----
-
 ## Roadmap
 
 | Status | Item |
 | --- | --- |
 | Complete | Flask backend |
 | Complete | Ollama integration |
-| Complete | Planner agent |
-| Complete | Browser interface |
-| Planned | Coder agent |
-| Planned | Reviewer agent |
-| Planned | Tester agent |
-| Planned | Multi-agent task handoff |
-| Planned | Project file generation |
+| Complete | Llama 3 planner calls |
+| Complete | Planner Agent |
+| Complete | Modern dashboard UI |
+| Planned | Coder Agent |
+| Planned | Reviewer Agent |
+| Planned | Tester Agent |
+| Planned | Agent activity history |
+| Planned | Autonomous plan-code-review loops |
+| Planned | Full project generation |
 
 ---
 
-## Future Plans
+## Future Improvements
 
-- Add a coder agent to generate implementation code
-- Add a reviewer agent to review generated code
-- Add a tester agent to suggest and generate tests
+- Add a Coder Agent that generates implementation files
+- Add a Reviewer Agent that checks generated code for issues
+- Add a Tester Agent that proposes and creates tests
+- Add saved task history and previous planner outputs
+- Add support for selecting different Ollama models
 - Add autonomous loops for planning, coding, reviewing, and revising
-- Add project generation for complete starter applications
-- Add support for saving generated plans and outputs
-- Improve the user interface with agent activity logs
-- Support multiple local models
+- Add full project generation from a single prompt
+
+---
+
+## Contributing
+
+Contributions are welcome. For larger changes, open an issue or describe the proposed update before submitting a pull request.
+
+Suggested workflow:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make and test your changes locally.
+4. Submit a pull request with a clear summary.
 
 ---
 
@@ -265,4 +270,4 @@ Response:
 
 This project is available for learning, experimentation, and portfolio use.
 
-A formal license such as MIT can be added in a future version.
+A formal license can be added in a future version.
